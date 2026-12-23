@@ -198,3 +198,28 @@
 .reel-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px -20px var(--obsidian); }
 .page-enter { animation: page-enter .7s var(--ease-out-expo) both; }
 @keyframes page-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom { animation: hz 7s ease-out both; }
+  .drawer-in { animation: di .3s ease-out; }
+  .marquee > div { animation: mq 40s linear infinite; }
+  @supports (animation-timeline: view()) {
+    main > section { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; }
+  }
+}
+@keyframes hz { from { scale: 1.12; } to { scale: 1; } }
+@keyframes di { from { opacity: 0; translate: 0 -12px; } }
+@keyframes mq { to { transform: translateX(-50%); } }
+@keyframes rv { from { opacity: .2; translate: 0 24px; } }
+
+@theme inline { --color-deep:#06231E; --color-sand:#FAF6EE; --color-shell:#FFFDF8; --color-emerald:#065F46; --color-teal:#147D6F; --color-amber:#D97706; --font-ml:"Noto Sans Malayalam",sans-serif; }
+:root { --background:#FAF6EE; --foreground:#06231E; --primary:#065F46; --primary-foreground:#FFFDF8; }
+body { font-family:Manrope,sans-serif; background:#FAF6EE; overflow-x:clip; }
+h1,h2,h3 { font-family:Manrope,sans-serif; }
+em { font-family:Fraunces,serif; font-weight:600; }
+.h-ed { font-size:clamp(2.2rem,6vw,4.5rem); line-height:1; font-weight:800; text-transform:uppercase; }
+.h-ed em { color:#147D6F; }
+.lift { transition:transform .25s; } .lift:hover { transform:translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .lift { transition:none; } }
+.tilt { transition: transform .3s ease-out; }
+button:active { scale: .95; }

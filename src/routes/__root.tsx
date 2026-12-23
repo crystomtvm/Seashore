@@ -1,4 +1,3 @@
-import { Shell } from "@/components/site/Shell";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -13,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
+import { SiteNav, Footer, Sheet } from '@/components/site/Chrome';
+import { useResortStore } from "@/lib/resort-store";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -98,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Fraunces:ital,wght@1,600&family=Noto+Sans+Malayalam&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -134,5 +135,5 @@ function RootComponent() {
 }
 
 function SiteFrame() {
-  return <Shell><Outlet /></Shell>;
+  return <><SiteNav /><Outlet /><Footer /><Sheet /></>;
 }

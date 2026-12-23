@@ -10,31 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DiningRouteImport } from './routes/dining'
 import { Route as ExperiencesRouteImport } from './routes/experiences'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
-import { Route as LakshadweepPackageRouteImport } from './routes/lakshadweep-package'
-import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
-import { Route as StayRouteImport } from './routes/stay'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TravelAgentsRouteImport } from './routes/travel-agents'
+import { Route as PackagesRouteImport } from './routes/packages'
+import { Route as PoliciesRouteImport } from './routes/policies'
+import { Route as StaysRouteImport } from './routes/stays'
+import { Route as TravelRouteImport } from './routes/travel'
+import { Route as StaysBeachfrontAcCottageRouteImport } from './routes/stays.beachfront-ac-cottage'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookingRoute = BookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiningRoute = DiningRouteImport.update({
-  id: '/dining',
-  path: '/dining',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperiencesRoute = ExperiencesRouteImport.update({
@@ -52,138 +51,126 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LakshadweepPackageRoute = LakshadweepPackageRouteImport.update({
-  id: '/lakshadweep-package',
-  path: '/lakshadweep-package',
+const PackagesRoute = PackagesRouteImport.update({
+  id: '/packages',
+  path: '/packages',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
+const PoliciesRoute = PoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RefundPolicyRoute = RefundPolicyRouteImport.update({
-  id: '/refund-policy',
-  path: '/refund-policy',
+const StaysRoute = StaysRouteImport.update({
+  id: '/stays',
+  path: '/stays',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StayRoute = StayRouteImport.update({
-  id: '/stay',
-  path: '/stay',
+const TravelRoute = TravelRouteImport.update({
+  id: '/travel',
+  path: '/travel',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelAgentsRoute = TravelAgentsRouteImport.update({
-  id: '/travel-agents',
-  path: '/travel-agents',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const StaysBeachfrontAcCottageRoute =
+  StaysBeachfrontAcCottageRouteImport.update({
+    id: '/beachfront-ac-cottage',
+    path: '/beachfront-ac-cottage',
+    getParentRoute: () => StaysRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
-  '/dining': typeof DiningRoute
   '/experiences': typeof ExperiencesRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/lakshadweep-package': typeof LakshadweepPackageRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/stay': typeof StayRoute
-  '/terms': typeof TermsRoute
-  '/travel-agents': typeof TravelAgentsRoute
+  '/packages': typeof PackagesRoute
+  '/policies': typeof PoliciesRoute
+  '/stays': typeof StaysRouteWithChildren
+  '/travel': typeof TravelRoute
+  '/stays/beachfront-ac-cottage': typeof StaysBeachfrontAcCottageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
-  '/dining': typeof DiningRoute
   '/experiences': typeof ExperiencesRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/lakshadweep-package': typeof LakshadweepPackageRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/stay': typeof StayRoute
-  '/terms': typeof TermsRoute
-  '/travel-agents': typeof TravelAgentsRoute
+  '/packages': typeof PackagesRoute
+  '/policies': typeof PoliciesRoute
+  '/stays': typeof StaysRouteWithChildren
+  '/travel': typeof TravelRoute
+  '/stays/beachfront-ac-cottage': typeof StaysBeachfrontAcCottageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
-  '/dining': typeof DiningRoute
   '/experiences': typeof ExperiencesRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/lakshadweep-package': typeof LakshadweepPackageRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/stay': typeof StayRoute
-  '/terms': typeof TermsRoute
-  '/travel-agents': typeof TravelAgentsRoute
+  '/packages': typeof PackagesRoute
+  '/policies': typeof PoliciesRoute
+  '/stays': typeof StaysRouteWithChildren
+  '/travel': typeof TravelRoute
+  '/stays/beachfront-ac-cottage': typeof StaysBeachfrontAcCottageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/booking'
     | '/contact'
-    | '/dining'
     | '/experiences'
     | '/faq'
     | '/gallery'
-    | '/lakshadweep-package'
-    | '/privacy-policy'
-    | '/refund-policy'
-    | '/stay'
-    | '/terms'
-    | '/travel-agents'
+    | '/packages'
+    | '/policies'
+    | '/stays'
+    | '/travel'
+    | '/stays/beachfront-ac-cottage'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/booking'
     | '/contact'
-    | '/dining'
     | '/experiences'
     | '/faq'
     | '/gallery'
-    | '/lakshadweep-package'
-    | '/privacy-policy'
-    | '/refund-policy'
-    | '/stay'
-    | '/terms'
-    | '/travel-agents'
+    | '/packages'
+    | '/policies'
+    | '/stays'
+    | '/travel'
+    | '/stays/beachfront-ac-cottage'
   id:
     | '__root__'
     | '/'
+    | '/booking'
     | '/contact'
-    | '/dining'
     | '/experiences'
     | '/faq'
     | '/gallery'
-    | '/lakshadweep-package'
-    | '/privacy-policy'
-    | '/refund-policy'
-    | '/stay'
-    | '/terms'
-    | '/travel-agents'
+    | '/packages'
+    | '/policies'
+    | '/stays'
+    | '/travel'
+    | '/stays/beachfront-ac-cottage'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
-  DiningRoute: typeof DiningRoute
   ExperiencesRoute: typeof ExperiencesRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
-  LakshadweepPackageRoute: typeof LakshadweepPackageRoute
-  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  RefundPolicyRoute: typeof RefundPolicyRoute
-  StayRoute: typeof StayRoute
-  TermsRoute: typeof TermsRoute
-  TravelAgentsRoute: typeof TravelAgentsRoute
+  PackagesRoute: typeof PackagesRoute
+  PoliciesRoute: typeof PoliciesRoute
+  StaysRoute: typeof StaysRouteWithChildren
+  TravelRoute: typeof TravelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -195,18 +182,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/booking': {
+      id: '/booking'
+      path: '/booking'
+      fullPath: '/booking'
+      preLoaderRoute: typeof BookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dining': {
-      id: '/dining'
-      path: '/dining'
-      fullPath: '/dining'
-      preLoaderRoute: typeof DiningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experiences': {
@@ -230,64 +217,65 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lakshadweep-package': {
-      id: '/lakshadweep-package'
-      path: '/lakshadweep-package'
-      fullPath: '/lakshadweep-package'
-      preLoaderRoute: typeof LakshadweepPackageRouteImport
+    '/packages': {
+      id: '/packages'
+      path: '/packages'
+      fullPath: '/packages'
+      preLoaderRoute: typeof PackagesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy-policy': {
-      id: '/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof PrivacyPolicyRouteImport
+    '/policies': {
+      id: '/policies'
+      path: '/policies'
+      fullPath: '/policies'
+      preLoaderRoute: typeof PoliciesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/refund-policy': {
-      id: '/refund-policy'
-      path: '/refund-policy'
-      fullPath: '/refund-policy'
-      preLoaderRoute: typeof RefundPolicyRouteImport
+    '/stays': {
+      id: '/stays'
+      path: '/stays'
+      fullPath: '/stays'
+      preLoaderRoute: typeof StaysRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stay': {
-      id: '/stay'
-      path: '/stay'
-      fullPath: '/stay'
-      preLoaderRoute: typeof StayRouteImport
+    '/travel': {
+      id: '/travel'
+      path: '/travel'
+      fullPath: '/travel'
+      preLoaderRoute: typeof TravelRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/travel-agents': {
-      id: '/travel-agents'
-      path: '/travel-agents'
-      fullPath: '/travel-agents'
-      preLoaderRoute: typeof TravelAgentsRouteImport
-      parentRoute: typeof rootRouteImport
+    '/stays/beachfront-ac-cottage': {
+      id: '/stays/beachfront-ac-cottage'
+      path: '/beachfront-ac-cottage'
+      fullPath: '/stays/beachfront-ac-cottage'
+      preLoaderRoute: typeof StaysBeachfrontAcCottageRouteImport
+      parentRoute: typeof StaysRoute
     }
   }
 }
 
+interface StaysRouteChildren {
+  StaysBeachfrontAcCottageRoute: typeof StaysBeachfrontAcCottageRoute
+}
+
+const StaysRouteChildren: StaysRouteChildren = {
+  StaysBeachfrontAcCottageRoute: StaysBeachfrontAcCottageRoute,
+}
+
+const StaysRouteWithChildren = StaysRoute._addFileChildren(StaysRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
-  DiningRoute: DiningRoute,
   ExperiencesRoute: ExperiencesRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
-  LakshadweepPackageRoute: LakshadweepPackageRoute,
-  PrivacyPolicyRoute: PrivacyPolicyRoute,
-  RefundPolicyRoute: RefundPolicyRoute,
-  StayRoute: StayRoute,
-  TermsRoute: TermsRoute,
-  TravelAgentsRoute: TravelAgentsRoute,
+  PackagesRoute: PackagesRoute,
+  PoliciesRoute: PoliciesRoute,
+  StaysRoute: StaysRouteWithChildren,
+  TravelRoute: TravelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

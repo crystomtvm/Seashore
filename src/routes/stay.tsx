@@ -1,5 +1,0 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { routeMeta } from "@/lib/seo";
-import { Section, Days, Faq, Menu, Experiences, Gallery, RoomTour } from "@/components/site/sections";
-export const Route = createFileRoute("/stay")({ head: () => routeMeta("Beachfront Stay in Agatti | Seashore Beach Resort", "Meal-included beachfront cottage stay on Agatti Island.", "/stay"), component: Page });
-function Page() { return <main><Section top id="stay-hero" title="A beachfront stay in Agatti Island."><p className="max-w-2xl">Beachfront cottage and resort-style homestay on Airport Road. Meal-included packages only. Rooms shown include air-conditioning, attached bathroom and in-room amenities. Amenities may vary by room, please confirm your room type on WhatsApp.</p></Section><Section id="stay-video" title="Room tour"><RoomTour /></Section><Section id="stay-photos" title="Rooms shown"><Gallery limit={30} /></Section><Section id="stay-faq" title="Before you enquire"><Faq count={3} /></Section></main>; }

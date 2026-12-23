@@ -1,6 +1,4 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-export const useResortStore = create<{ selected: string[]; drawerOpen: boolean; toggle: (id: string) => void; setDrawer: (o: boolean) => void }>()(
-  persist((set) => ({ selected: [], drawerOpen: false,
-    toggle: (id) => set((s) => ({ selected: s.selected.includes(id) ? s.selected.filter((x) => x !== id) : [...s.selected, id] })),
-    setDrawer: (drawerOpen) => set({ drawerOpen }) }), { name: "seashore_activities", skipHydration: true, partialize: (s) => ({ selected: s.selected }) }));
+import { create } from 'zustand';
+type S = { open: boolean; picks: string[]; setOpen: (open: boolean) => void; toggle: (p: string) => void };
+export const useResortStore = create<S>()((set) => ({ open: false, picks: [], setOpen: (open) => set({ open }),
+  toggle: (p) => set((s) => ({ picks: s.picks.includes(p) ? s.picks.filter((x) => x !== p) : [...s.picks, p] })) }));
